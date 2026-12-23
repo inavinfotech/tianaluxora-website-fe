@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import LuxuryLoader from "../../components/LuxuryLoader";
 import {
   Search,
   Image as ImageIcon,
@@ -168,10 +169,7 @@ const AdminProducts = () => {
       {/* Product Table */}
       <div className="bg-white rounded-lg border border-neutral-200 overflow-hidden">
         {loading ? (
-          <div className="p-8 text-center text-neutral-400 text-[11px]">
-            <div className="w-5 h-5 border-2 border-neutral-200 border-t-neutral-900 rounded-full animate-spin mx-auto mb-2" />
-            Loading catalog...
-          </div>
+          <LuxuryLoader variant="inline" tone="admin" message="Loading catalog..." />
         ) : filteredProducts.length === 0 ? (
           <div className="p-8 text-center text-neutral-400 text-[11px]">
             No products found matching "{search}"

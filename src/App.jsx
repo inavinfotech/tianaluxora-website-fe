@@ -39,7 +39,9 @@ const AdminUsers = lazy(() => import("./pages/admin/AdminUsers"));
 
 import CartDrawer from "./components/CartDrawer";
 
-const LoadingFallback = () => <LuxuryLoader fullscreen={false} />;
+const LoadingFallback = ({ tone = "storefront" }) => (
+  <LuxuryLoader fullscreen={false} tone={tone} />
+);
 
 
 function App() {
@@ -166,7 +168,7 @@ function App() {
   if (isAdminRoute) {
     return (
       <ErrorBoundary>
-        <Suspense fallback={<LoadingFallback />}>
+        <Suspense fallback={<LoadingFallback tone="admin" />}>
           <Routes>
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route
@@ -227,7 +229,7 @@ function App() {
           <Navbar />
           <CartDrawer />
           <main className="w-full flex-1">
-            <Suspense fallback={<LoadingFallback />}>
+            <Suspense fallback={<LoadingFallback tone="admin" />}>
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/shop" element={<Products />} />

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Outlet, NavLink, useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
+import LuxuryLoader from "../../components/LuxuryLoader";
 import {
   LayoutDashboard,
   BarChart3,
@@ -33,10 +34,11 @@ const AdminLayout = () => {
 
   if (loading) {
     return (
-      <div className="admin-portal min-h-screen min-h-[100dvh] w-full bg-neutral-50 flex flex-col items-center justify-center text-neutral-900">
-        <div className="w-6 h-6 border-2 border-neutral-200 border-t-neutral-900 rounded-full animate-spin mb-2" />
-        <p className="text-[11px] font-medium text-neutral-500">Loading workspace...</p>
-      </div>
+      <LuxuryLoader
+        variant="fullscreen"
+        tone="admin"
+        message="Loading workspace..."
+      />
     );
   }
 

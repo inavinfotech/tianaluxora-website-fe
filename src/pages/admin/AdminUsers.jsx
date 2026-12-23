@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Search } from "lucide-react";
+import LuxuryLoader from "../../components/LuxuryLoader";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
@@ -66,10 +67,7 @@ const AdminUsers = () => {
       {/* Users List */}
       <div className="bg-white rounded-lg border border-neutral-200 overflow-hidden">
         {loading ? (
-          <div className="p-8 text-center text-neutral-400 text-[11px]">
-            <div className="w-5 h-5 border-2 border-neutral-200 border-t-neutral-900 rounded-full animate-spin mx-auto mb-2" />
-            Loading directory...
-          </div>
+          <LuxuryLoader variant="inline" tone="admin" message="Loading directory..." />
         ) : filteredUsers.length === 0 ? (
           <div className="p-8 text-center text-neutral-400 text-[11px]">
             No customers found matching "{search}"

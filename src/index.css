@@ -59,6 +59,19 @@
   animation: buttonShine 3s infinite ease-in-out;
 }
 
+@keyframes luxSweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.animate-lux-sweep {
+  animation: luxSweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 
 
 

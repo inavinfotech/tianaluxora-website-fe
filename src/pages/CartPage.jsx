@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useCart } from "../contexts/CartContext";
 import { getPath } from "../utils/paths";
 import AddressForm from "../components/AddressForm";
+import LuxuryLoader from "../components/LuxuryLoader";
 import { useCheckout, formatAddress } from "../hooks/useCheckout";
 import analytics, { ANALYTICS_EVENTS } from "../analytics";
 import {
@@ -210,9 +211,7 @@ const CartPage = () => {
                     </Link>
                   </div>
                 ) : isAddressLoading ? (
-                  <div className="py-4 flex justify-center">
-                    <div className="w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" />
-                  </div>
+                  <LuxuryLoader variant="inline" message="Loading address..." />
                 ) : showAddressForm || !address ? (
                   <AddressForm
                     initialData={address || {}}

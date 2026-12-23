@@ -1,55 +1,116 @@
 import React from "react";
 
+const ShimmerBar = ({ widthClass = "w-36", isAdmin = false }) => (
+  <div
+    className={`${widthClass} h-[1.5px] rounded-full overflow-hidden relative ${
+      isAdmin ? "bg-neutral-200" : "bg-primary/12"
+    }`}
+    aria-hidden="true"
+  >
+    <div
+      className="absolute inset-y-0 left-0 w-2/5 rounded-full animate-lux-sweep"
+      style={{
+        background: isAdmin
+          ? "linear-gradient(90deg, transparent, #171717, transparent)"
+          : "linear-gradient(90deg, transparent, #c5a880, #83254e, #d97398, transparent)",
+      }}
+    />
+  </div>
+);
+
+/**
+ * Centralized editorial loader for storefront (luxury hairline + serif lockup) and admin (minimal SaaS bar).
+ * @param {object} props
+ * @param {boolean} [props.fullscreen=true]
+ * @param {"fullscreen"|"page"|"inline"} [props.variant]
+ * @param {"storefront"|"admin"} [props.tone="storefront"]
+ * @param {string} [props.message]
+ * @param {string} [props.subtext]
+ */
 const LuxuryLoader = ({
   fullscreen = true,
-  message = "Luxury That Speaks Before You Do",
-  subtext = "Loading experience...",
+  variant,
+  tone = "storefront",
+  message,
+  subtext,
 }) => {
-  const content = (
-    <div className="flex flex-col items-center justify-center gap-6 text-center select-none animate-fade-in px-4">
-      {/* Brand Monogram Emblem with Luxury Pulse Glow */}
-      <div className="relative flex items-center justify-center">
-        {/* Soft Ambient Radiance */}
-        <div className="absolute w-24 h-24 rounded-full bg-accent/20 blur-xl animate-pulse" />
-        
-        {/* Outer Rotating / Shimmering Ring */}
-        <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-full border-2 border-dashed border-primary/30 animate-[spin_10s_linear_infinite] flex items-center justify-center p-1" />
+  const mode = variant || (fullscreen ? "fullscreen" : "page");
+  const isAdmin = tone === "admin";
+  const label =
+    mode === "fullscreen"
+      ? subtext || message || (isAdmin ? "Loading workspace" : "")
+      : message || subtext || "Loading";
 
-        {/* Inner Solid Badge */}
-        <div className="absolute w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-primary to-accent text-white flex items-center justify-center shadow-[0_8px_25px_rgba(131,37,78,0.25)] border border-white/60">
-          <span className="font-serif font-bold text-xl sm:text-2xl tracking-tighter drop-shadow-xs">
-            TL
+  if (mode === "inline") {
+    return (
+      <div
+        className={`flex flex-col items-center justify-center gap-2.5 py-7 text-center select-none ${
+          isAdmin ? "text-neutral-500 text-[11px]" : "text-primary/65 text-xs"
+        }`}
+        role="status"
+        aria-label={label}
+      >
+        <ShimmerBar widthClass="w-24" isAdmin={isAdmin} />
+        {label && <span className="font-medium tracking-wide">{label}</span>}
+      </div>
+    );
+  }
+
+  const content = isAdmin ? (
+    <div className="flex flex-col items-center justify-center gap-3 text-center select-none px-4">
+      <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-neutral-900">
+        Tiana Luxora
+      </span>
+      <ShimmerBar widthClass="w-32" isAdmin />
+      {label && (
+        <span className="text-[11px] font-medium text-neutral-400">
+          {label}
+        </span>
+      )}
+    </div>
+  ) : (
+    <div className="flex flex-col items-center justify-center gap-5 text-center select-none px-6 animate-fade-in">
+      {mode === "fullscreen" ? (
+        <div className="flex flex-col items-center gap-1.5">
+          <span className="font-serif text-2xl sm:text-3xl font-bold tracking-[0.32em] text-primary uppercase">
+            Tiana Luxora
+          </span>
+          <span className="text-[9px] tracking-[0.42em] uppercase text-primary/45 font-medium">
+            Parfums de Luxe
           </span>
         </div>
-      </div>
-
-      {/* Brand Title */}
-      <div className="flex flex-col items-center gap-1.5">
-        <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-[0.22em] sm:tracking-[0.28em] text-primary uppercase ml-1">
+      ) : (
+        <span className="font-serif text-lg tracking-[0.24em] text-primary/80 uppercase">
           Tiana Luxora
-        </h1>
-        <p className="text-[0.72rem] sm:text-[0.8rem] uppercase tracking-[0.2em] text-primary/70 font-semibold italic">
-          {message}
-        </p>
-      </div>
+        </span>
+      )}
 
-      {/* Slender Luxury Progress Bar */}
-      <div className="w-44 sm:w-56 h-[3px] bg-primary/10 rounded-full overflow-hidden relative shadow-inner mt-1">
-        <div className="absolute top-0 bottom-0 w-1/3 bg-gradient-to-r from-accent via-primary to-accent rounded-full animate-[slideRight_1.4s_cubic-bezier(0.4,0,0.2,1)_infinite]" />
-      </div>
+      <ShimmerBar widthClass={mode === "fullscreen" ? "w-44 sm:w-52" : "w-36"} />
 
-      {subtext && (
-        <span className="text-[0.68rem] tracking-[0.15em] text-primary/50 uppercase font-medium">
-          {subtext}
+      {label && (
+        <span className="text-[10px] tracking-[0.22em] uppercase font-medium text-primary/50">
+          {label}
         </span>
       )}
     </div>
   );
 
-  if (fullscreen) {
+  if (mode === "fullscreen") {
+    if (isAdmin) {
+      return (
+        <div
+          className="admin-portal fixed inset-0 z-50 flex items-center justify-center bg-neutral-50"
+          role="status"
+          aria-label={label || "Loading workspace"}
+        >
+          {content}
+        </div>
+      );
+    }
+
     return (
       <div
-        className="fixed inset-0 z-[99999] flex items-center justify-center transition-opacity duration-500"
+        className="fixed inset-0 z-[99999] flex items-center justify-center transition-opacity duration-300"
         style={{
           background:
             "radial-gradient(ellipse at center, #fff5f8 0%, #fae6ee 60%, #f4d4e2 100%)",
@@ -63,7 +124,13 @@ const LuxuryLoader = ({
   }
 
   return (
-    <div className="w-full min-h-[60dvh] flex items-center justify-center py-12">
+    <div
+      className={`w-full flex items-center justify-center py-12 ${
+        isAdmin ? "min-h-[45dvh]" : "min-h-[55dvh]"
+      }`}
+      role="status"
+      aria-label={label}
+    >
       {content}
     </div>
   );
