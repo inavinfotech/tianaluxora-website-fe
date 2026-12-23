@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Outlet, NavLink, useNavigate } from "react-router-dom";
+import { Outlet, NavLink, useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import {
   LayoutDashboard,
@@ -10,7 +10,7 @@ import {
   LogOut,
   Menu,
   X,
-  Store,
+  ArrowUpRight,
 } from "lucide-react";
 
 const AdminLayout = () => {
@@ -33,9 +33,9 @@ const AdminLayout = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen min-h-[100dvh] w-full bg-[#fcf5f8] flex flex-col items-center justify-center text-[#83254e] font-sans">
-        <div className="w-10 h-10 border-4 border-[#83254e]/20 border-t-[#83254e] rounded-full animate-spin mb-3"></div>
-        <p className="text-xs font-semibold tracking-wider text-slate-500">Loading Admin Dashboard...</p>
+      <div className="admin-portal min-h-screen min-h-[100dvh] w-full bg-neutral-50 flex flex-col items-center justify-center text-neutral-900">
+        <div className="w-6 h-6 border-2 border-neutral-200 border-t-neutral-900 rounded-full animate-spin mb-2" />
+        <p className="text-[11px] font-medium text-neutral-500">Loading workspace...</p>
       </div>
     );
   }
@@ -44,52 +44,53 @@ const AdminLayout = () => {
 
   const navItems = [
     {
-      name: "Dashboard",
+      name: "Overview",
       path: "/admin",
-      icon: <LayoutDashboard size={17} />,
+      icon: <LayoutDashboard size={14} />,
       end: true,
     },
     {
       name: "Analytics",
       path: "/admin/analytics",
-      icon: <BarChart3 size={17} />,
+      icon: <BarChart3 size={14} />,
     },
     {
       name: "Products",
       path: "/admin/products",
-      icon: <Package size={17} />,
+      icon: <Package size={14} />,
     },
     {
       name: "Orders",
       path: "/admin/orders",
-      icon: <ShoppingBag size={17} />,
+      icon: <ShoppingBag size={14} />,
     },
     {
       name: "Customers",
       path: "/admin/users",
-      icon: <Users size={17} />,
+      icon: <Users size={14} />,
     },
   ];
 
   return (
-    <div className="admin-portal flex flex-col md:flex-row min-h-screen min-h-[100dvh] bg-[#fcf5f8] font-sans text-slate-900 w-full relative">
+    <div className="admin-portal flex flex-col md:flex-row min-h-screen min-h-[100dvh] bg-neutral-50 text-neutral-900 w-full relative text-xs antialiased">
       {/* Mobile Header Bar */}
-      <div className="md:hidden w-full bg-[#83254e] text-white px-4 py-3 flex justify-between items-center fixed top-0 left-0 z-50 border-b border-white/10 shadow-sm">
-        <div className="flex items-center gap-2.5">
+      <div className="md:hidden w-full bg-white text-neutral-900 px-3.5 py-2.5 flex justify-between items-center fixed top-0 left-0 z-50 border-b border-neutral-200">
+        <div className="flex items-center gap-2">
+          <div className="w-6 h-6 rounded-md bg-neutral-900 text-white font-bold text-[10px] flex items-center justify-center">
+            TL
+          </div>
           <div>
-            <span className="text-xs font-sans font-black tracking-wider text-white block">
-              TIANA LUXORA
+            <span className="text-xs font-semibold tracking-tight text-neutral-900 block leading-none">
+              Tiana Luxora
             </span>
-            <span className="text-[9px] font-bold text-[#d97398] tracking-widest uppercase">
-              Admin Panel
-            </span>
+            <span className="text-[10px] font-medium text-neutral-500">Admin</span>
           </div>
         </div>
         <button
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className="p-2 text-white bg-white/10 rounded-xl hover:bg-white/20 transition-all cursor-pointer"
+          className="p-1.5 text-neutral-700 bg-neutral-100 rounded-md hover:bg-neutral-200 transition-colors cursor-pointer"
         >
-          {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
+          {isSidebarOpen ? <X size={16} /> : <Menu size={16} />}
         </button>
       </div>
 
@@ -97,30 +98,46 @@ const AdminLayout = () => {
       {isSidebarOpen && (
         <div
           onClick={() => setIsSidebarOpen(false)}
-          className="md:hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-40 transition-opacity"
+          className="md:hidden fixed inset-0 bg-black/40 z-40 transition-opacity"
         />
       )}
 
       {/* Sidebar */}
       <aside
-        className={`w-56 bg-[#83254e] text-white fixed h-screen border-r border-white/5 flex flex-col z-50 transition-transform duration-300 shadow-xl
+        className={`w-52 bg-white text-neutral-800 fixed h-screen border-r border-neutral-200 flex flex-col z-50 transition-transform duration-200
           max-md:top-0 max-md:left-0
           ${isSidebarOpen ? "max-md:translate-x-0" : "max-md:-translate-x-full md:translate-x-0"}`}
       >
         {/* Brand Header */}
-        <div className="p-4 border-b border-white/10 flex items-center gap-2.5">
-          <div>
-            <h2 className="text-sm font-sans font-black tracking-wider text-white">
-              TIANA LUXORA
-            </h2>
-            <p className="text-[9px] font-bold text-[#d97398] tracking-widest uppercase mt-0.5">
-              Admin Panel
-            </p>
+        <div className="px-3.5 py-3 border-b border-neutral-200 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded-md bg-neutral-950 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
+              TL
+            </div>
+            <div>
+              <h2 className="text-xs font-semibold tracking-tight text-neutral-950 leading-none">
+                Tiana Luxora
+              </h2>
+              <p className="text-[10px] font-medium text-neutral-400 mt-0.5">
+                Console
+              </p>
+            </div>
           </div>
+          <Link
+            to="/"
+            target="_blank"
+            title="View Storefront"
+            className="p-1 text-neutral-400 hover:text-neutral-900 rounded hover:bg-neutral-100 transition-colors"
+          >
+            <ArrowUpRight size={13} />
+          </Link>
         </div>
 
         {/* Navigation */}
         <nav className="flex-1 px-2.5 py-3 space-y-0.5">
+          <p className="px-2 pb-1.5 text-[10px] font-semibold text-neutral-400 uppercase tracking-wider">
+            Workspace
+          </p>
           {navItems.map((item) => (
             <NavLink
               key={item.path}
@@ -128,10 +145,10 @@ const AdminLayout = () => {
               end={item.end}
               onClick={() => setIsSidebarOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${
+                `flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[12px] font-medium transition-colors ${
                   isActive
-                    ? "bg-white/15 text-[#d97398] border-l-2 border-[#d97398]"
-                    : "text-slate-200 hover:bg-white/10 hover:text-white"
+                    ? "bg-neutral-900 text-white"
+                    : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
                 }`
               }
             >
@@ -141,18 +158,18 @@ const AdminLayout = () => {
           ))}
         </nav>
 
-        {/* Bottom Left: Compact User Profile & Logout Icon Button */}
-        <div className="p-3 border-t border-white/10">
-          <div className="p-2.5 rounded-xl bg-white/10 border border-white/10 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <div className="w-8 h-8 rounded-full bg-[#d97398] text-[#83254e] font-bold text-xs flex items-center justify-center border border-white/10 flex-shrink-0">
+        {/* Bottom User Profile & Logout */}
+        <div className="p-2.5 border-t border-neutral-200">
+          <div className="p-2 rounded-md bg-neutral-50 border border-neutral-200 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
+              <div className="w-6 h-6 rounded-full bg-neutral-900 text-white font-semibold text-[10px] flex items-center justify-center shrink-0">
                 {(user.full_name || user.email || "A")[0].toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold text-white truncate leading-tight">
-                  {user.full_name || "System Administrator"}
+                <p className="text-[11px] font-semibold text-neutral-900 truncate leading-tight">
+                  {user.full_name || "Admin"}
                 </p>
-                <p className="text-[10px] text-slate-300 truncate mt-0.5">{user.email}</p>
+                <p className="text-[10px] text-neutral-500 truncate">{user.email}</p>
               </div>
             </div>
 
@@ -161,17 +178,17 @@ const AdminLayout = () => {
                 logout();
                 navigate("/admin/login");
               }}
-              title="Logout"
-              className="p-2 text-red-300 hover:text-white bg-red-500/10 hover:bg-red-500 rounded-lg transition-all cursor-pointer flex-shrink-0 border border-red-500/20"
+              title="Sign out"
+              className="p-1.5 text-neutral-500 hover:text-neutral-950 hover:bg-neutral-200/70 rounded-md transition-colors cursor-pointer shrink-0"
             >
-              <LogOut size={16} />
+              <LogOut size={13} />
             </button>
           </div>
         </div>
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 min-w-0 md:ml-56 p-6 max-w-7xl max-md:p-4 max-md:pt-20 w-full text-slate-900">
+      <main className="flex-1 min-w-0 md:ml-52 px-4 py-4 md:px-6 md:py-5 max-w-[1360px] max-md:pt-16 w-full text-neutral-900">
         <Outlet />
       </main>
     </div>

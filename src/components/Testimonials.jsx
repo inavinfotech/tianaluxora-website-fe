@@ -19,10 +19,10 @@ const Testimonials = () => {
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
-      nextSlide();
+      setActiveIndex((prev) => (prev + 1) % total);
     }, 4500);
     return () => clearInterval(timer);
-  }, [isPaused, activeIndex]);
+  }, [isPaused, total]);
 
   const current = testimonials[activeIndex];
 

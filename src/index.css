@@ -161,7 +161,7 @@ h3,
   font-weight: 700;
 }
 
-/* Formal Sans-Serif Font Override for Admin Portal */
+/* Standard SaaS Sans-Serif Font & Neutral Scrollbar for Admin Portal */
 .admin-portal,
 .admin-portal h1,
 .admin-portal h2,
@@ -174,8 +174,16 @@ h3,
 .admin-portal select,
 .admin-portal span,
 .admin-portal p,
+.admin-portal td,
+.admin-portal th,
 .admin-portal div {
-  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.admin-portal {
+  color: #171717;
+  background-color: #fafafa;
+  scrollbar-color: #d4d4d4 #fafafa;
 }
 
 @layer base {

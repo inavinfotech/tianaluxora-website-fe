@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import {
-  Package,
   Search,
   Image as ImageIcon,
   ChevronDown,
@@ -39,14 +38,12 @@ const getProductPriceVal = (p) => {
 const getProductImage = (p) => {
   if (!p) return "";
 
-  // 1. Direct product image properties
   let rawImg =
     p.image ||
     p.image_url ||
     (Array.isArray(p.images) && p.images[0]) ||
     (Array.isArray(p.media) && p.media[0] && (p.media[0].url || p.media[0].src));
 
-  // 2. Fallback to any variant's image if main product image is empty
   if (!rawImg || (typeof rawImg === "string" && rawImg.trim() === "")) {
     const variants = p.real_variants || p.variants || [];
     if (Array.isArray(variants)) {
@@ -83,9 +80,8 @@ const formatProductPriceDisplay = (p) => {
 
       if (minPrice === maxPrice) {
         return `₹${minPrice.toLocaleString("en-IN")}`;
-      } else {
-        return `₹${minPrice.toLocaleString("en-IN")} – ₹${maxPrice.toLocaleString("en-IN")}`;
       }
+      return `₹${minPrice.toLocaleString("en-IN")} – ₹${maxPrice.toLocaleString("en-IN")}`;
     }
   }
 
@@ -93,8 +89,8 @@ const formatProductPriceDisplay = (p) => {
   if (p.discounted_price && p.discounted_price < rootPrice) {
     return (
       <div className="flex flex-col">
-        <span className="text-emerald-700 font-bold">₹{p.discounted_price.toLocaleString("en-IN")}</span>
-        <span className="text-[10px] text-slate-400 line-through">MRP ₹{rootPrice.toLocaleString("en-IN")}</span>
+        <span className="text-neutral-950 font-semibold">₹{p.discounted_price.toLocaleString("en-IN")}</span>
+        <span className="text-[10px] text-neutral-400 line-through">MRP ₹{rootPrice.toLocaleString("en-IN")}</span>
       </div>
     );
   }
@@ -144,50 +140,54 @@ const AdminProducts = () => {
   });
 
   return (
-    <div className="space-y-6 font-sans">
-      {/* Header Bar */}
-      <div>
-        <h1 className="text-2xl font-sans font-extrabold text-[#83254e]">Product Catalog</h1>
-        <p className="text-xs text-slate-500 font-medium mt-0.5">
-          View catalog items, variant details, pricing ranges & inventory stock levels
-        </p>
+    <div className="space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-neutral-200">
+        <div>
+          <h1 className="text-base font-semibold text-neutral-950 tracking-tight">Products</h1>
+          <p className="text-[11px] text-neutral-500 mt-0.5">
+            Catalog items, variants, pricing ranges, and stock levels
+          </p>
+        </div>
+        <span className="text-[11px] font-medium text-neutral-500 tabular-nums">
+          {filteredProducts.length} items
+        </span>
       </div>
 
       {/* Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex items-center gap-3">
-        <Search size={18} className="text-slate-400" />
+      <div className="bg-white px-3 py-2 rounded-lg border border-neutral-200 flex items-center gap-2 max-w-sm">
+        <Search size={14} className="text-neutral-400 shrink-0" />
         <input
           type="text"
-          placeholder="Search by product name, SKU, or category..."
+          placeholder="Search product, SKU, or category..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full bg-transparent text-xs font-medium outline-none placeholder:text-slate-400"
+          className="w-full bg-transparent text-[11px] font-medium outline-none placeholder:text-neutral-400 text-neutral-900"
         />
       </div>
 
       {/* Product Table */}
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-lg border border-neutral-200 overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-slate-400 text-xs">
-            <div className="w-8 h-8 border-3 border-[#83254e]/20 border-t-[#83254e] rounded-full animate-spin mx-auto mb-2" />
-            Loading catalog products...
+          <div className="p-8 text-center text-neutral-400 text-[11px]">
+            <div className="w-5 h-5 border-2 border-neutral-200 border-t-neutral-900 rounded-full animate-spin mx-auto mb-2" />
+            Loading catalog...
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="p-12 text-center text-slate-400 text-xs italic">
+          <div className="p-8 text-center text-neutral-400 text-[11px]">
             No products found matching "{search}"
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#fcf5f8] border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                  <th className="py-3.5 px-4">Item</th>
-                  <th className="py-3.5 px-4">SKU</th>
-                  <th className="py-3.5 px-4">Price</th>
-                  <th className="py-3.5 px-4">Stock</th>
+                <tr className="bg-neutral-50 border-b border-neutral-200 text-[10px] font-semibold text-neutral-500 uppercase tracking-wider">
+                  <th className="py-2.5 px-3">Item</th>
+                  <th className="py-2.5 px-3">SKU</th>
+                  <th className="py-2.5 px-3">Price</th>
+                  <th className="py-2.5 px-3">Stock</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs font-medium text-slate-700">
+              <tbody className="divide-y divide-neutral-100 text-[11px] text-neutral-700">
                 {filteredProducts.map((p) => {
                   const imgUrl = getProductImage(p);
                   const qty = p.quantity ?? p.stock ?? 0;
@@ -196,10 +196,10 @@ const AdminProducts = () => {
 
                   return (
                     <React.Fragment key={p.id}>
-                      <tr className={`hover:bg-slate-50/70 transition-colors ${isExpanded ? "bg-slate-50/50" : ""}`}>
-                        <td className="py-3.5 px-4">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0 flex items-center justify-center">
+                      <tr className={`hover:bg-neutral-50 transition-colors ${isExpanded ? "bg-neutral-50" : ""}`}>
+                        <td className="py-2.5 px-3">
+                          <div className="flex items-center gap-2.5">
+                            <div className="w-8 h-8 rounded-md bg-neutral-100 border border-neutral-200 overflow-hidden shrink-0 flex items-center justify-center">
                               {imgUrl ? (
                                 <img
                                   src={imgUrl}
@@ -207,37 +207,37 @@ const AdminProducts = () => {
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <ImageIcon size={16} className="text-slate-400" />
+                                <ImageIcon size={13} className="text-neutral-400" />
                               )}
                             </div>
                             <div>
-                              <p className="font-bold text-[#83254e]">{p.name || p.title}</p>
-                              <div className="flex items-center gap-2 mt-0.5">
-                                <span className="text-[10px] text-slate-400 font-medium">{p.category || "General"}</span>
+                              <p className="font-semibold text-neutral-900">{p.name || p.title}</p>
+                              <div className="flex items-center gap-1.5 mt-0.5">
+                                <span className="text-[10px] text-neutral-400">{p.category || "General"}</span>
                                 {variants.length > 0 && (
                                   <button
                                     type="button"
                                     onClick={() => toggleExpandProduct(p.id)}
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#fcf5f8] hover:bg-pink-50 text-[#83254e] border border-slate-200/80 text-[10px] font-bold transition-all cursor-pointer shadow-2xs"
+                                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-neutral-100 hover:bg-neutral-200 text-neutral-700 border border-neutral-200 text-[10px] font-medium transition-colors cursor-pointer"
                                   >
-                                    <Layers size={11} className="text-amber-700" />
-                                    <span>{variants.length} Variants</span>
-                                    {isExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
+                                    <Layers size={10} />
+                                    <span>{variants.length} variants</span>
+                                    {isExpanded ? <ChevronUp size={10} /> : <ChevronDown size={10} />}
                                   </button>
                                 )}
                               </div>
                             </div>
                           </div>
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-[11px] text-slate-500">{p.sku || "N/A"}</td>
-                        <td className="py-3.5 px-4 font-bold text-[#83254e]">
+                        <td className="py-2.5 px-3 font-mono text-[10px] text-neutral-500">{p.sku || "N/A"}</td>
+                        <td className="py-2.5 px-3 font-semibold text-neutral-950 tabular-nums">
                           {formatProductPriceDisplay(p)}
                         </td>
-                        <td className="py-3.5 px-4">
+                        <td className="py-2.5 px-3">
                           <span
-                            className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                            className={`inline-block px-2 py-0.5 rounded text-[10px] font-medium border ${
                               qty <= 5
-                                ? "bg-red-50 text-red-600 border-red-200"
+                                ? "bg-red-50 text-red-700 border-red-200"
                                 : "bg-emerald-50 text-emerald-700 border-emerald-200"
                             }`}
                           >
@@ -246,31 +246,30 @@ const AdminProducts = () => {
                         </td>
                       </tr>
 
-                      {/* Expandable Sub-Table Row for Variant Breakdown */}
                       {isExpanded && variants.length > 0 && (
-                        <tr className="bg-[#fcf5f8]/80 border-b border-slate-200/60">
-                          <td colSpan={4} className="p-3.5 pl-14">
-                            <div className="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-xs space-y-2.5">
-                              <div className="flex justify-between items-center pb-2 border-b border-slate-100">
-                                <span className="text-[10px] font-bold text-[#83254e] uppercase tracking-wider flex items-center gap-1.5">
-                                  <Layers size={13} className="text-amber-700" />
-                                  Configured Variants for {p.name || p.title} ({variants.length})
+                        <tr className="bg-neutral-50/70 border-b border-neutral-200">
+                          <td colSpan={4} className="p-3 pl-12">
+                            <div className="bg-white rounded-md p-3 border border-neutral-200 space-y-2">
+                              <div className="flex justify-between items-center pb-1.5 border-b border-neutral-100">
+                                <span className="text-[10px] font-semibold text-neutral-700 uppercase tracking-wider flex items-center gap-1">
+                                  <Layers size={11} />
+                                  Variants ({variants.length})
                                 </span>
-                                <span className="text-[10px] font-medium text-slate-400">
-                                  Inventory variant breakdown details
+                                <span className="text-[10px] text-neutral-400">
+                                  {p.name || p.title}
                                 </span>
                               </div>
                               <div className="overflow-x-auto">
-                                <table className="w-full text-left text-xs border-collapse">
+                                <table className="w-full text-left text-[11px] border-collapse">
                                   <thead>
-                                    <tr className="border-b border-slate-100 text-[9px] font-bold text-slate-400 uppercase tracking-wider">
-                                      <th className="py-2 px-3">Variant Attributes</th>
-                                      <th className="py-2 px-3">Variant SKU</th>
-                                      <th className="py-2 px-3">Price</th>
-                                      <th className="py-2 px-3">Stock Level</th>
+                                    <tr className="border-b border-neutral-100 text-[9px] font-semibold text-neutral-400 uppercase tracking-wider">
+                                      <th className="py-1.5 px-2">Attributes</th>
+                                      <th className="py-1.5 px-2">SKU</th>
+                                      <th className="py-1.5 px-2">Price</th>
+                                      <th className="py-1.5 px-2">Stock</th>
                                     </tr>
                                   </thead>
-                                  <tbody className="divide-y divide-slate-100">
+                                  <tbody className="divide-y divide-neutral-100">
                                     {variants.map((v, vIdx) => {
                                       const attrStr = v.attributes
                                         ? Object.entries(v.attributes).map(([k, val]) => `${k}: ${val}`).join(" • ")
@@ -281,22 +280,20 @@ const AdminProducts = () => {
                                       const vMrp = v.mrp ? parseFloat(String(v.mrp).replace(/[^0-9.]/g, "")) : null;
 
                                       return (
-                                        <tr key={v.id || v.variant_id || vIdx} className="hover:bg-slate-50/60 transition-colors">
-                                          <td className="py-2.5 px-3 font-bold text-[#83254e]">{attrStr}</td>
-                                          <td className="py-2.5 px-3 font-mono text-[10px] text-slate-500">{vSku}</td>
-                                          <td className="py-2.5 px-3">
-                                            <div className="flex flex-col">
-                                              <span className="font-bold text-emerald-800">₹{vPrice.toLocaleString("en-IN")}</span>
-                                              {vMrp && vMrp > vPrice && (
-                                                <span className="text-[9px] text-slate-400 line-through">MRP ₹{vMrp.toLocaleString("en-IN")}</span>
-                                              )}
-                                            </div>
+                                        <tr key={v.id || v.variant_id || vIdx} className="hover:bg-neutral-50">
+                                          <td className="py-1.5 px-2 font-medium text-neutral-900">{attrStr}</td>
+                                          <td className="py-1.5 px-2 font-mono text-[10px] text-neutral-500">{vSku}</td>
+                                          <td className="py-1.5 px-2 tabular-nums">
+                                            <span className="font-semibold text-neutral-900">₹{vPrice.toLocaleString("en-IN")}</span>
+                                            {vMrp && vMrp > vPrice && (
+                                              <span className="text-[9px] text-neutral-400 line-through ml-1.5">₹{vMrp.toLocaleString("en-IN")}</span>
+                                            )}
                                           </td>
-                                          <td className="py-2.5 px-3">
+                                          <td className="py-1.5 px-2">
                                             <span
-                                              className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-bold border ${
+                                              className={`inline-block px-1.5 py-0.5 rounded text-[9px] font-medium border ${
                                                 vStock <= 5
-                                                  ? "bg-red-50 text-red-600 border-red-200"
+                                                  ? "bg-red-50 text-red-700 border-red-200"
                                                   : "bg-emerald-50 text-emerald-700 border-emerald-200"
                                               }`}
                                             >
