@@ -1,13 +1,26 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { CheckCircle2, MapPin, Package, Truck } from "lucide-react";
 import { getPath } from "../utils/paths";
 import { formatAddress } from "../hooks/useCheckout";
+import analytics, { ANALYTICS_EVENTS } from "../analytics";
 
 const inr = (n) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 
 const OrderSuccessPage = () => {
   const { state } = useLocation();
+  const trackedRef = useRef(false);
+
+  useEffect(() => {
+    if (!state || trackedRef.current) return;
+    trackedRef.current = true;
+    analytics.track(ANALYTICS_EVENTS.ORDER_SUCCESS_VIEWED, {
+      order_id: state.orderId || null,
+      total_amount: state.total || 0,
+      discount: state.discount || 0,
+      item_count: (state.items || []).reduce((acc, it) => acc + (it.quantity || 1), 0),
+    });
+  }, [state]);
 
   // Reached directly (refresh / bookmark): nothing to show
   if (!state) return <Navigate to={getPath("/orders")} replace />;

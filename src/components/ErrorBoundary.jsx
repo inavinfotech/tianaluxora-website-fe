@@ -1,4 +1,5 @@
 import React from "react";
+import analytics, { ANALYTICS_EVENTS } from "../analytics";
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -12,6 +13,11 @@ class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, errorInfo) {
     console.error("ErrorBoundary caught an unhandled exception:", error, errorInfo);
+    analytics.error(ANALYTICS_EVENTS.FRONTEND_ERROR, {
+      message: error?.message || "Unhandled React error",
+      name: error?.name || "Error",
+      component_stack: String(errorInfo?.componentStack || "").slice(0, 300),
+    });
   }
 
   render() {

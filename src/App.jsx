@@ -8,6 +8,7 @@ import SilkWaveBackground from "./components/SilkWaveBackground";
 import Footer from "./components/Footer";
 import DevAccessGate from "./components/DevAccessGate";
 import LuxuryLoader from "./components/LuxuryLoader";
+import RouteTracker from "./analytics/RouteTracker";
 import { useAuth } from "./contexts/AuthContext";
 import { useProducts } from "./contexts/ProductContext";
 import { getPath } from "./utils/paths";
@@ -31,6 +32,7 @@ import OrderSuccessPage from "./pages/OrderSuccessPage";
 const AdminLogin = lazy(() => import("./pages/admin/AdminLogin"));
 const AdminLayout = lazy(() => import("./pages/admin/AdminLayout"));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard"));
+const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics"));
 const AdminProducts = lazy(() => import("./pages/admin/AdminProducts"));
 const AdminOrders = lazy(() => import("./pages/admin/AdminOrders"));
 const AdminUsers = lazy(() => import("./pages/admin/AdminUsers"));
@@ -176,6 +178,7 @@ function App() {
               }
             >
               <Route index element={<AdminDashboard />} />
+              <Route path="analytics" element={<AdminAnalytics />} />
               <Route path="products" element={<AdminProducts />} />
               <Route path="orders" element={<AdminOrders />} />
               <Route path="users" element={<AdminUsers />} />
@@ -199,6 +202,7 @@ function App() {
   return (
     <ErrorBoundary>
       <DevAccessGate>
+        <RouteTracker />
         {/* Silk Wave & CSS Gradient Background ONLY on Home Screen */}
         {isHomePage && (
           <>

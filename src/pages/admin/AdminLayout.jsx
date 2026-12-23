@@ -3,6 +3,7 @@ import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import {
   LayoutDashboard,
+  BarChart3,
   Package,
   ShoppingBag,
   Users,
@@ -47,6 +48,11 @@ const AdminLayout = () => {
       path: "/admin",
       icon: <LayoutDashboard size={17} />,
       end: true,
+    },
+    {
+      name: "Analytics",
+      path: "/admin/analytics",
+      icon: <BarChart3 size={17} />,
     },
     {
       name: "Products",

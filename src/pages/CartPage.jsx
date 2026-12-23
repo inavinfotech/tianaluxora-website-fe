@@ -4,6 +4,7 @@ import { useCart } from "../contexts/CartContext";
 import { getPath } from "../utils/paths";
 import AddressForm from "../components/AddressForm";
 import { useCheckout, formatAddress } from "../hooks/useCheckout";
+import analytics, { ANALYTICS_EVENTS } from "../analytics";
 import {
   ShoppingBag,
   ArrowLeft,
@@ -95,6 +96,17 @@ const CartPage = () => {
   const [showCoupon, setShowCoupon] = useState(false);
   const addressRef = useRef(null);
   const itemCount = cartItems.reduce((acc, i) => acc + i.quantity, 0);
+
+  useEffect(() => {
+    if (cartItems.length > 0) {
+      analytics.track(ANALYTICS_EVENTS.CART_VIEWED, {
+        source: "page",
+        item_count: itemCount,
+        cart_total: cartTotal,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Bring the address step into view when the user is asked to fill it in
   useEffect(() => {

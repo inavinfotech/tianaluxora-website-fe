@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState, useEffect } from "react";
+import analytics, { ANALYTICS_EVENTS } from "../analytics";
 
 const CartContext = createContext();
 
@@ -42,6 +43,7 @@ export const CartProvider = ({ children }) => {
       return;
     }
     const qty = Math.max(1, Number(quantity) || 1);
+    const priceNum = parseFloat(String(product.price || 0).replace(/[^0-9.]/g, "")) || 0;
 
     setCartItems((prev) => {
       const existingItem = prev.find(
@@ -61,10 +63,22 @@ export const CartProvider = ({ children }) => {
       const item = { ...product, addedAt: new Date().toISOString() };
       return [...prev, { ...item, quantity: Math.min(qty, getMaxQty(item)) }];
     });
+    analytics.track(ANALYTICS_EVENTS.CART_ITEM_ADDED, {
+      product_id: String(product.base_product_id || product.id),
+      variant_id: product.variant_id ? String(product.variant_id) : null,
+      name: product.name,
+      price: priceNum,
+      quantity: qty,
+      variant_name: product.selectedSize || product.tag || null,
+    });
     if (openDrawer) setIsCartOpen(true);
   };
 
   const removeFromCart = (productId, variantId) => {
+    analytics.track(ANALYTICS_EVENTS.CART_ITEM_REMOVED, {
+      product_id: String(productId),
+      variant_id: variantId ? String(variantId) : null,
+    });
     setCartItems((prev) =>
       prev.filter(
         (item) => item.id !== productId || item.variant_id !== variantId,
@@ -74,6 +88,11 @@ export const CartProvider = ({ children }) => {
 
   const updateQuantity = (productId, variantId, quantity) => {
     if (quantity < 1) return;
+    analytics.track(ANALYTICS_EVENTS.CART_QUANTITY_UPDATED, {
+      product_id: String(productId),
+      variant_id: variantId ? String(variantId) : null,
+      quantity,
+    });
     setCartItems((prev) =>
       prev.map((item) =>
         item.id === productId && item.variant_id === variantId

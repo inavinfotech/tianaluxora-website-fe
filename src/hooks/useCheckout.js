@@ -6,6 +6,7 @@ import { useCart } from "../contexts/CartContext";
 import { loadRazorpayScript } from "../utils/razorpay";
 import { getPath } from "../utils/paths";
 import THEME_COLORS from "../styles/theme";
+import analytics, { ANALYTICS_EVENTS } from "../analytics";
 
 const toPrice = (price) =>
   parseFloat(String(price).replace(/[^0-9.]/g, "")) || 0;
@@ -75,6 +76,10 @@ export const useCheckout = () => {
       const data = await res.json().catch(() => addressData);
       setAddress(data && data.address_line ? data : addressData);
       setShowAddressForm(false);
+      analytics.track(ANALYTICS_EVENTS.ADDRESS_SAVED, {
+        city: addressData.city || null,
+        state: addressData.state || null,
+      });
       return true;
     } catch (err) {
       console.error("Error saving address:", err);
@@ -107,12 +112,26 @@ export const useCheckout = () => {
           code: formattedCode,
           discount_amount: data.discount_amount,
         });
+        analytics.track(ANALYTICS_EVENTS.COUPON_APPLIED, {
+          code: formattedCode,
+          discount_amount: data.discount_amount,
+          subtotal: cartTotal,
+        });
       } else {
-        setCouponError(data.message || data.detail || "Invalid coupon code");
+        const reason = data.message || data.detail || "Invalid coupon code";
+        setCouponError(reason);
+        analytics.track(ANALYTICS_EVENTS.COUPON_FAILED, {
+          code: formattedCode,
+          reason,
+        });
       }
     } catch (err) {
       console.error("Coupon validation error:", err);
       setCouponError("Couldn't check this coupon. Please try again.");
+      analytics.track(ANALYTICS_EVENTS.COUPON_FAILED, {
+        code: formattedCode,
+        reason: err?.message || "Network error",
+      });
     } finally {
       setApplyingCoupon(false);
     }
@@ -139,6 +158,11 @@ export const useCheckout = () => {
     if (cartItems.length === 0) return;
 
     setIsProcessing(true);
+    analytics.track(ANALYTICS_EVENTS.CHECKOUT_STARTED, {
+      item_count: cartItems.reduce((acc, item) => acc + item.quantity, 0),
+      total_amount: finalTotal,
+      has_coupon: Boolean(appliedCoupon),
+    });
 
     const scriptLoaded = await loadRazorpayScript();
     if (!scriptLoaded) {
@@ -211,7 +235,13 @@ export const useCheckout = () => {
         },
         theme: { color: THEME_COLORS.primary },
         modal: {
-          ondismiss: () => setIsProcessing(false),
+          ondismiss: () => {
+            analytics.track(ANALYTICS_EVENTS.PAYMENT_DISMISSED, {
+              razorpay_order_id: payment.razorpay_order_id,
+              total_amount: finalTotal,
+            });
+            setIsProcessing(false);
+          },
         },
         handler: async (res) => {
           try {
@@ -252,12 +282,22 @@ export const useCheckout = () => {
       });
 
       rzp.on("payment.failed", (resp) => {
-        setErrorMessage(
-          resp?.error?.description || "Payment failed. Please try again or choose another payment method."
-        );
+        const reason =
+          resp?.error?.description || "Payment failed. Please try again or choose another payment method.";
+        analytics.track(ANALYTICS_EVENTS.PAYMENT_FAILED, {
+          razorpay_order_id: payment.razorpay_order_id,
+          reason,
+          code: resp?.error?.code || null,
+        });
+        setErrorMessage(reason);
         setIsProcessing(false);
       });
 
+      analytics.track(ANALYTICS_EVENTS.PAYMENT_INITIATED, {
+        razorpay_order_id: payment.razorpay_order_id,
+        total_amount: finalTotal,
+        currency: payment.currency || "INR",
+      });
       rzp.open();
     } catch (error) {
       console.error("Checkout error:", error);

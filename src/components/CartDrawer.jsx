@@ -1,8 +1,9 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../contexts/CartContext";
 import { useAuth } from "../contexts/AuthContext";
 import { getPath } from "../utils/paths";
+import analytics, { ANALYTICS_EVENTS } from "../analytics";
 import {
   ShoppingBag,
   X,
@@ -37,10 +38,20 @@ const CartDrawer = () => {
     else navigate(getPath("/login"), { state: { from: getPath("/cart") } });
   };
 
+  const cartSnapshotRef = useRef({ count: 0, total: 0 });
+  cartSnapshotRef.current = {
+    count: cartItems.reduce((acc, item) => acc + item.quantity, 0),
+    total: cartTotal,
+  };
 
   // Lock body scroll and listen for ESC key when open
   useEffect(() => {
     if (isCartOpen) {
+      analytics.track(ANALYTICS_EVENTS.CART_VIEWED, {
+        source: "drawer",
+        item_count: cartSnapshotRef.current.count,
+        cart_total: cartSnapshotRef.current.total,
+      });
       document.body.style.overflow = "hidden";
       const handleKeyDown = (e) => {
         if (e.key === "Escape") {

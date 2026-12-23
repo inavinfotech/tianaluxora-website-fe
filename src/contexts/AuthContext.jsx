@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState, useEffect } from "react";
+import analytics, { ANALYTICS_EVENTS } from "../analytics";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 const AuthContext = createContext();
@@ -35,20 +36,36 @@ export const AuthProvider = ({ children }) => {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (response.ok) {
-        setUser(await response.json());
+        const userData = await response.json();
+        setUser(userData);
+        if (userData?.user_id) {
+          analytics.identify(userData.user_id, {
+            roles: userData.roles || ["consumer"],
+          });
+        }
       } else if (response.status === 401 || response.status === 403) {
         // Token genuinely invalid / expired
         logout();
       } else {
         // Server error (e.g. user portal down): keep the user signed in
-        setUser(userFromToken(token) || null);
+        const fallback = userFromToken(token);
+        setUser(fallback || null);
+        if (fallback?.user_id) {
+          analytics.identify(fallback.user_id, { roles: fallback.roles });
+        }
       }
     } catch (err) {
       // Network error: keep the user signed in using the token's own claims
       console.error("Failed to fetch user:", err);
       const fallback = userFromToken(token);
-      if (fallback) setUser(fallback);
-      else logout();
+      if (fallback) {
+        setUser(fallback);
+        if (fallback.user_id) {
+          analytics.identify(fallback.user_id, { roles: fallback.roles });
+        }
+      } else {
+        logout();
+      }
     } finally {
       setLoading(false);
     }
@@ -103,9 +120,13 @@ export const AuthProvider = ({ children }) => {
         localStorage.setItem("email", email);
         if (data.user) {
           setUser(data.user);
+          if (data.user.user_id) {
+            analytics.identify(data.user.user_id, { roles: data.user.roles });
+          }
         } else {
           await fetchUser(data.access_token);
         }
+        analytics.track(ANALYTICS_EVENTS.LOGIN_COMPLETED, { method: "password" });
         return { success: true };
       } else {
         const errorData = await response.json();
@@ -136,9 +157,13 @@ export const AuthProvider = ({ children }) => {
         localStorage.setItem("email", email);
         if (data.user) {
           setUser(data.user);
+          if (data.user.user_id) {
+            analytics.identify(data.user.user_id, { roles: data.user.roles });
+          }
         } else {
           await fetchUser(data.access_token);
         }
+        analytics.track(ANALYTICS_EVENTS.SIGNUP_COMPLETED, { method: "password" });
         return { success: true };
       } else {
         const errorData = await response.json();
@@ -151,6 +176,8 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    analytics.track(ANALYTICS_EVENTS.LOGOUT);
+    analytics.reset();
     localStorage.removeItem("token");
     localStorage.removeItem("email");
     setUser(null);

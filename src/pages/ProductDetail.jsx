@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useCart } from "../contexts/CartContext";
 import { useProducts } from "../contexts/ProductContext";
@@ -8,6 +8,7 @@ import api from "../utils/api";
 import { getPath } from "../utils/paths";
 import useDragSwipe from "../hooks/useDragSwipe";
 import THEME_COLORS, { primaryAlpha } from "../styles/theme";
+import analytics, { ANALYTICS_EVENTS } from "../analytics";
 import {
   Star,
   MapPin,
@@ -260,6 +261,24 @@ const ProductDetail = () => {
   );
 
   const activeVariant = selectedVariant || variantsList[0] || null;
+  const lastTrackedProductRef = useRef(null);
+
+  useEffect(() => {
+    if (!product?.id) return;
+    const pid = String(product.base_product_id || product.id);
+    if (lastTrackedProductRef.current === pid) return;
+    lastTrackedProductRef.current = pid;
+
+    const priceRaw = activeVariant?.price ?? product.price ?? 0;
+    const priceNum = parseFloat(String(priceRaw).replace(/[^0-9.]/g, "")) || 0;
+    analytics.track(ANALYTICS_EVENTS.PRODUCT_VIEWED, {
+      product_id: pid,
+      variant_id: activeVariant ? String(activeVariant.id || activeVariant.variant_id || "") : null,
+      name: product.name,
+      price: priceNum,
+      category: product.category || null,
+    });
+  }, [product, activeVariant]);
 
   // Build the gallery images array: strictly show active variant's images if available, otherwise general product images
   const galleryImages = React.useMemo(() => {
@@ -535,6 +554,12 @@ const ProductDetail = () => {
 
     if (match) {
       setSelectedVariant(match);
+      analytics.track(ANALYTICS_EVENTS.VARIANT_SELECTED, {
+        product_id: String(product?.base_product_id || product?.id || productId),
+        variant_id: String(match.id || match.variant_id || ""),
+        attribute: attrName,
+        value: optionVal,
+      });
       const newImg =
         (Array.isArray(match.images) && match.images[0]) ||
         match.image ||

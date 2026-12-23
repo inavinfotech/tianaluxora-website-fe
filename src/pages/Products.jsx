@@ -1,13 +1,22 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import ProductCard from "../components/utils/ProductCard";
 import ProductSkeleton from "../components/utils/ProductSkeleton";
 import { useProducts } from "../contexts/ProductContext";
 import { getPath } from "../utils/paths";
+import analytics, { ANALYTICS_EVENTS } from "../analytics";
 
 const Products = () => {
   const { products, loading, error } = useProducts();
   const list = products || [];
+
+  useEffect(() => {
+    if (!loading && !error) {
+      analytics.track(ANALYTICS_EVENTS.CATALOG_VIEWED, {
+        product_count: list.length,
+      });
+    }
+  }, [loading, error, list.length]);
 
   return (
     <div className="py-6 sm:py-8 animate-fade-in flex flex-col min-h-[100dvh]">
