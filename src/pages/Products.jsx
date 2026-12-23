@@ -19,7 +19,7 @@ const Products = () => {
   }, [loading, error, list.length]);
 
   return (
-    <div className="py-6 sm:py-8 animate-fade-in flex flex-col min-h-[100dvh]">
+    <div className="py-6 sm:py-8 animate-fade-in flex flex-col min-h-[100svh]">
       <div className="flex-1 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 w-full">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-primary/60 mb-5 font-medium">
@@ -58,7 +58,7 @@ const Products = () => {
             ))}
           </div>
         ) : (
-          <div className="min-h-[45dvh] flex flex-col items-center justify-center border-2 border-dashed border-primary/10 rounded-3xl p-8 text-center bg-[#faf6f4]/50">
+          <div className="min-h-[45svh] flex flex-col items-center justify-center border-2 border-dashed border-primary/10 rounded-3xl p-8 text-center bg-[#faf6f4]/50">
             <h2 className="font-serif text-2xl font-bold text-primary mb-2">
               New creations coming soon
             </h2>

@@ -118,7 +118,7 @@ const CartPage = () => {
 
   if (cartItems.length === 0) {
     return (
-      <div className="min-h-[70dvh] flex flex-col items-center justify-center text-center px-4 animate-fade-in bg-white">
+      <div className="min-h-[70svh] flex flex-col items-center justify-center text-center px-4 animate-fade-in bg-white">
         <div className="w-24 h-24 bg-[#faf5f8] rounded-full flex items-center justify-center text-primary mb-6 border border-primary/10 shadow-xs">
           <ShoppingBag size={40} className="text-primary/70" />
         </div>
@@ -159,7 +159,7 @@ const CartPage = () => {
   );
 
   return (
-    <div className="bg-white min-h-[100dvh] pb-32 lg:pb-24 pt-4 sm:pt-6 animate-fade-in w-full">
+    <div className="bg-white min-h-[100svh] pb-32 lg:pb-24 pt-4 sm:pt-6 animate-fade-in w-full">
       <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8">
         {/* Header */}
         <div className="flex items-end justify-between gap-3 border-b border-primary/10 pb-4 mb-6">

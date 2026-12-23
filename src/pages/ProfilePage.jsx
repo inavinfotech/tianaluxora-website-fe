@@ -698,7 +698,7 @@ const ProfilePage = () => {
             <Route
               path="*"
               element={
-                <div className="h-[60dvh] bg-white/20 rounded-4xl border-2 border-dashed border-primary/5 flex flex-col items-center justify-center gap-4 text-center p-8 animate-fade-in text-primary/60">
+                <div className="h-[60svh] bg-white/20 rounded-4xl border-2 border-dashed border-primary/5 flex flex-col items-center justify-center gap-4 text-center p-8 animate-fade-in text-primary/60">
                   <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center text-accent animate-bounce">
                     <Settings size={32} />
                   </div>

@@ -648,7 +648,7 @@ const ProductDetail = () => {
 
   if (!product) {
     return (
-      <div className="min-h-[80dvh] flex flex-col items-center justify-center gap-6">
+      <div className="min-h-[80svh] flex flex-col items-center justify-center gap-6">
         <h2 className="font-serif text-3xl text-primary font-bold">
           Product not found
         </h2>
@@ -669,7 +669,7 @@ const ProductDetail = () => {
   return (
     <div className="w-full animate-fade-in">
       {/* Full-bleed Edge-to-edge Luxury Surface touching navbar with zero gap */}
-      <div className="w-full min-h-screen min-h-[100dvh] bg-white/92 sm:bg-white/95 backdrop-blur-2xl border-b border-white/80 shadow-sm pt-4 sm:pt-20 pb-28 sm:pb-16 px-4 sm:px-6 md:px-8 lg:px-12">
+      <div className="w-full min-h-screen min-h-[100svh] bg-white/92 sm:bg-white/95 backdrop-blur-2xl border-b border-white/80 shadow-sm pt-4 sm:pt-20 pb-28 sm:pb-16 px-4 sm:px-6 md:px-8 lg:px-12">
         <div className="max-w-[1400px] mx-auto">
           {/* Breadcrumbs Navigation */}
           <nav className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-primary/70 mb-4 sm:mb-6 font-medium">
@@ -724,7 +724,7 @@ const ProductDetail = () => {
 
             {/* Main Stage Image */}
             <div className={`${galleryImages.length > 1 ? "md:col-span-10" : "md:col-span-12"} order-1 md:order-2`}>
-              <div className="w-full aspect-square sm:aspect-[4/5] max-h-[min(380px,52dvh)] md:max-h-[min(420px,56dvh)] rounded-2xl overflow-hidden border border-primary/10 relative group bg-gradient-to-b from-[#faf5f7] via-white to-[#fbf6f8] flex items-center justify-center p-4 shadow-inner" {...dragBind}>
+              <div className="w-full aspect-square sm:aspect-[4/5] max-h-[min(380px,52svh)] md:max-h-[min(420px,56svh)] rounded-2xl overflow-hidden border border-primary/10 relative group bg-gradient-to-b from-[#faf5f7] via-white to-[#fbf6f8] flex items-center justify-center p-4 shadow-inner" {...dragBind}>
                 <img
                   src={currentDisplayImage}
                   alt={product.name}

@@ -62,7 +62,7 @@ const OrderDetailPage = () => {
 
   if (!order) {
     return (
-      <div className="min-h-[60dvh] flex flex-col items-center justify-center gap-6">
+      <div className="min-h-[60svh] flex flex-col items-center justify-center gap-6">
         <h2 className="text-2xl font-serif font-bold">Order not found</h2>
         <button
           onClick={() => navigate(getPath("/profile/orders"))}

@@ -74,7 +74,7 @@ const AdminLayout = () => {
   ];
 
   return (
-    <div className="admin-portal flex flex-col md:flex-row min-h-screen min-h-[100dvh] bg-neutral-50 text-neutral-900 w-full relative text-xs antialiased">
+    <div className="admin-portal flex flex-col md:flex-row min-h-screen min-h-[100svh] bg-neutral-50 text-neutral-900 w-full relative text-xs antialiased">
       {/* Mobile Header Bar */}
       <div className="md:hidden w-full bg-white text-neutral-900 px-3.5 py-2.5 flex justify-between items-center fixed top-0 left-0 z-50 border-b border-neutral-200">
         <div className="flex items-center gap-2">

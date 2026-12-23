@@ -126,7 +126,7 @@ const LuxuryLoader = ({
   return (
     <div
       className={`w-full flex items-center justify-center py-12 ${
-        isAdmin ? "min-h-[45dvh]" : "min-h-[55dvh]"
+        isAdmin ? "min-h-[45svh]" : "min-h-[55svh]"
       }`}
       role="status"
       aria-label={label}

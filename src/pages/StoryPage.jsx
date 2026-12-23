@@ -111,7 +111,7 @@ const StoryPage = () => {
   };
 
   return (
-    <div className="py-6 sm:py-10 animate-fade-in flex flex-col min-h-screen min-h-[100dvh]">
+    <div className="py-6 sm:py-10 animate-fade-in flex flex-col min-h-screen min-h-[100svh]">
       <div className="flex-1 max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 w-full">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-primary/60 mb-6 font-medium">

@@ -29,7 +29,7 @@ const OrderSuccessPage = () => {
   const shortId = orderId ? String(orderId).split("-")[0].toUpperCase() : null;
 
   return (
-    <div className="min-h-[80dvh] bg-white py-8 sm:py-12 px-4 animate-fade-in">
+    <div className="min-h-[80svh] bg-white py-8 sm:py-12 px-4 animate-fade-in">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-8">
           <div className="w-16 h-16 mx-auto rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mb-4">

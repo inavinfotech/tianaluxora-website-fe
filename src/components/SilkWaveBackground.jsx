@@ -36,11 +36,18 @@ const SilkWaveBackground = ({
     let height = 0;
     let time = 0;
 
-    // Handle high DPI displays and window resize
+    // Handle high DPI displays and window resize (ignore mobile URL-bar height-only jitter)
     const handleResize = () => {
+      const nextW = canvas.parentElement ? canvas.parentElement.clientWidth : window.innerWidth;
+      const nextH = canvas.parentElement ? canvas.parentElement.clientHeight : window.innerHeight;
+
+      if (width > 0 && nextW === width && Math.abs(nextH - height) < 160) {
+        return;
+      }
+
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = canvas.parentElement ? canvas.parentElement.clientWidth : window.innerWidth;
-      height = canvas.parentElement ? canvas.parentElement.clientHeight : window.innerHeight;
+      width = nextW;
+      height = nextH;
 
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);

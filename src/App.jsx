@@ -222,7 +222,7 @@ function App() {
         )}
 
         <div
-          className={`min-h-screen min-h-[100dvh] flex flex-col justify-between w-full ${
+          className={`min-h-screen min-h-[100svh] flex flex-col justify-between w-full ${
             isHomePage ? "bg-transparent" : "bg-white"
           }`}
         >

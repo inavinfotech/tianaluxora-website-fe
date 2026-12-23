@@ -45,7 +45,7 @@ const HeroSection = () => {
   }, [currentIdx, isDragging, next]);
 
   return (
-    <section className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 flex flex-col lg:grid lg:grid-cols-[1.1fr_1.2fr_0.9fr] items-center justify-center gap-6 md:gap-8 min-h-[calc(100dvh-80px)] pt-6 sm:pt-10 pb-10 lg:py-0 animate-fade-in text-center lg:text-left">
+    <section className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-8 flex flex-col lg:grid lg:grid-cols-[1.1fr_1.2fr_0.9fr] items-center justify-center gap-6 md:gap-8 min-h-[calc(100svh-80px)] pt-6 sm:pt-10 pb-10 lg:py-0 animate-fade-in text-center lg:text-left">
       {/* Left Column: Hero Text */}
       <div className="flex flex-col gap-4 sm:gap-6 items-center lg:items-start order-1 lg:order-0">
         <h1 className="text-[2.6rem] sm:text-[3rem] md:text-[3.5rem] leading-[1.08] text-primary font-serif font-bold tracking-tight">
@@ -81,7 +81,7 @@ const HeroSection = () => {
 
       {/* Middle Column: Auto-changing 3-Bottle Showcase with Enhanced Transitions */}
       <div className="order-2 lg:order-0 w-full flex flex-col items-center justify-center my-2 sm:my-4 lg:my-0 relative">
-        <div className="w-full max-w-[320px] sm:max-w-[400px] md:max-w-[460px] lg:max-w-[500px] h-[min(340px,42dvh)] sm:h-[min(420px,48dvh)] md:h-[min(480px,52dvh)] lg:h-[min(520px,58dvh)] relative flex justify-center items-center" {...bind}>
+        <div className="w-full max-w-[320px] sm:max-w-[400px] md:max-w-[460px] lg:max-w-[500px] h-[min(340px,42svh)] sm:h-[min(420px,48svh)] md:h-[min(480px,52svh)] lg:h-[min(520px,58svh)] relative flex justify-center items-center" {...bind}>
           {/* Ambient Glow Aura */}
           <div className="absolute inset-0 m-auto w-52 sm:w-72 h-52 sm:h-72 rounded-full bg-accent/15 blur-3xl pointer-events-none -z-10 transition-all duration-1000" />
 

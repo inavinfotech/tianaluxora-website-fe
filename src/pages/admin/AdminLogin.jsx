@@ -55,7 +55,7 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="admin-portal min-h-screen min-h-[100dvh] w-full flex flex-col items-center justify-center px-4 py-8 bg-neutral-50 text-neutral-900">
+    <div className="admin-portal min-h-screen min-h-[100svh] w-full flex flex-col items-center justify-center px-4 py-8 bg-neutral-50 text-neutral-900">
       <div className="w-full max-w-sm bg-white border border-neutral-200 rounded-xl shadow-xs p-6">
         <div className="mb-5 flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-neutral-950 text-white flex items-center justify-center shrink-0">
