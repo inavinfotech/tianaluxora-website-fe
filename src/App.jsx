@@ -58,7 +58,6 @@ function App() {
     if (!authLoading && !productsLoading) {
       // Preload critical images and assets before revealing site
       const imagesToPreload = [
-        "/images/big-bottle.webp",
         "/images/women-empowermwnt.webp",
         "/images/backgrounds/about-purpose.webp",
         ...(products || [])
